@@ -1,0 +1,13 @@
+[Unit]
+Description=Openbox desktop for TMRL display :1
+After=@SERVICE_PREFIX@-xorg.service
+Requires=@SERVICE_PREFIX@-xorg.service
+PartOf=@SERVICE_PREFIX@-xorg.service
+
+[Service]
+User=@USER@
+Environment=DISPLAY=:1 XAUTHORITY=@RUNTIME_DIR@/Xauthority
+ExecStartPre=/usr/bin/xset s off -dpms
+ExecStart=/usr/bin/openbox-session
+Restart=on-failure
+RestartSec=3

@@ -1,0 +1,7 @@
+{
+  "host": "simulator",
+  "user": "operator",
+  "runtime_dir": "/home/operator/TMRL/tmrl-runtime",
+  "gpu_pci_address": "0000:01:00.0",
+  "service_prefix": "tmrl-display"
+}

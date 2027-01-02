@@ -1,0 +1,22 @@
+Section "ServerLayout"
+    Identifier "TMRLLayout"
+    Screen 0 "TMRLScreen"
+EndSection
+
+Section "Device"
+    Identifier "TMRLGPU"
+    Driver "nvidia"
+    BusID "@XORG_BUS_ID@"
+    Option "AllowEmptyInitialConfiguration" "true"
+    Option "UseDisplayDevice" "none"
+EndSection
+
+Section "Screen"
+    Identifier "TMRLScreen"
+    Device "TMRLGPU"
+    DefaultDepth 24
+    SubSection "Display"
+        Depth 24
+        Virtual 1920 1080
+    EndSubSection
+EndSection

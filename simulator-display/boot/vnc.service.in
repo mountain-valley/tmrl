@@ -1,0 +1,12 @@
+[Unit]
+Description=Loopback VNC for TMRL display :1
+After=@SERVICE_PREFIX@-xorg.service
+Requires=@SERVICE_PREFIX@-xorg.service
+PartOf=@SERVICE_PREFIX@-xorg.service
+
+[Service]
+User=@USER@
+Environment=DISPLAY=:1 XAUTHORITY=@RUNTIME_DIR@/Xauthority
+ExecStart=/usr/bin/x11vnc -display :1 -auth @RUNTIME_DIR@/Xauthority -rfbauth @RUNTIME_DIR@/vnc.pass -localhost -rfbport 5901 -forever -shared -noxdamage -allinput -wait 80 -defer 80 -wait_ui 1 -setdefer 0
+Restart=on-failure
+RestartSec=3

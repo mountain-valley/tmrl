@@ -126,3 +126,7 @@ venv.bak/
 dmypy.json
 
 *.idea
+# Machine-specific simulator settings and local run artifacts
+/simulator-display/boot/site.local.json
+/simulator-display/connections.local.md
+/tmrl-runtime/
