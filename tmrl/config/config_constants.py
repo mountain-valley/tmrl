@@ -1,12 +1,13 @@
 # standard library imports
 
-import logging
-
-import os
-from pathlib import Path
 import json
+import logging
+import os
 import platform
+
 from packaging import version
+
+from tmrl.tools.init_package.init_tmrl import TMRL_FOLDER
 
 
 __compatibility__ = "0.6.0"
@@ -15,8 +16,6 @@ __compatibility__ = "0.6.0"
 
 SYSTEM = platform.system()
 RTGYM_VERSION = "real-time-gym-v1" if SYSTEM == "Windows" else "real-time-gym-ts-v1"
-
-TMRL_FOLDER = Path.home() / "TmrlData"
 
 if not TMRL_FOLDER.exists():
     raise RuntimeError(f"Missing folder: {TMRL_FOLDER}")

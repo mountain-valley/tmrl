@@ -1,4 +1,5 @@
 import logging
+import os
 
 import platform
 from pathlib import Path
@@ -114,9 +115,10 @@ def init_tmrl_data():
             Please copy the OpenPlanet script and signature manually for TrackMania 2020 support.")
 
 
-TMRL_FOLDER = Path.home() / "TmrlData"
+data_dir = os.environ.get("TMRL_DATA_DIR")
+TMRL_FOLDER = Path(data_dir).expanduser() if data_dir else Path.home() / "TmrlData"
 
-if not TMRL_FOLDER.exists():
+if not data_dir and not TMRL_FOLDER.exists():
     logging.warning(f"The TMRL folder was not found on your machine. Attempting download...")
     init_tmrl_data()
     logging.info(f"TMRL folder successfully downloaded, please wait for initialization to complete...")
